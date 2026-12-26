@@ -40,7 +40,12 @@ We prove Calbet's Conjecture unconditionally for **every integer $`b \ge 4`$** (
 
 ## Zero-Mathlib Lean 4.37.1 Formal Verification
 
-The **entire proof from first principles** — including both the algebraic identity (`calbetF_four_closed`), Bollobás's inequality (`bollobas_bound_and_cover`), a complete self-contained proof of the **symmetric Bollobás Equality Theorem** (`bollobas_equality` via adjacent-transposition `List.Perm` induction), and **`calbet_conjecture_a4` for all $`b \ge 4`$ on arbitrary finite ground sets `Fin N`** — is formally verified in [`lean/CalbetA4Cert.lean`](lean/CalbetA4Cert.lean) (Lean 4.37.1, **zero Mathlib**, **zero `sorry`**, **zero warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+The **entire upper-bound proof from first principles** — including both the algebraic identity (`calbetF_four_closed`), Bollobás's inequality (`bollobas_bound_and_cover`), a complete self-contained proof of the **symmetric Bollobás Equality Theorem** (`bollobas_equality` via adjacent-transposition `List.Perm` induction), and **`calbet_conjecture_a4` for all $`b \ge 4`$ on arbitrary finite ground sets `Fin N`** — is formally verified in [`lean/CalbetA4Cert.lean`](lean/CalbetA4Cert.lean) (Lean 4.37.1, **zero Mathlib**, **zero `sorry`**, **zero warnings**, strictly standard axioms `[propext, Classical.choice, Quot.sound]`).
+
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/CalbetA4Cert.lean`, zero Mathlib, `Init` only):** proves the **complete main upper-bound theorem end-to-end from first principles** on arbitrary finite ground sets `Fin N`: factorial and binomial identities, the exact closed form $`f(4, b) = \binom{b+2}{2} - 1`$ for all $`b \ge 4`$ (`calbetF_four_closed`), Bollobás's Two Families inequality (`bollobas_bound_and_cover`), the symmetric Bollobás Equality Theorem via adjacent-transposition `List.Perm` induction (`bollobas_equality`), and the full theorem `calbet_conjecture_a4` for all $`b \ge 4`$ and all finite families `(A, B : Fin m → Fin N → Bool)` satisfying Calbet's hypotheses.
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** formalize Calbet's matching tightness lower-bound constructions of size $`\binom{b+2}{2} - 1`$ (proved in Calbet's paper and checked for $`(4, 4)`$ through $`(4, 9)`$ in [`verify/audit_calbet_a4.py`](verify/audit_calbet_a4.py)) or the routine identification of an abstract finite ground set with `Fin N` and subsets with Boolean predicates `Fin N → Bool`.
 
 ## Quick Reproduction
 
